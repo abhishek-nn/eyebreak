@@ -1,0 +1,15 @@
+[Unit]
+Description=EyeBreak reminder loop
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+ExecStart=%h/.local/bin/eyebreak
+Environment=CONFIG_FILE=%h/.config/eyebreak/config.txt
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
